@@ -71,3 +71,45 @@ body { font-family:'Almarai',Tahoma,sans-serif; color:var(--ink); background:#ff
 .note-box { background:#f8f7f2; }
 .note-mark { color:var(--accent); font-size:1.5rem; font-weight:800; }
 @media(max-width:575.98px) { .hero-art { min-height:290px; } .art-arch { height:220px; } .product-visual { height:190px; } }
+/* في لوحة الإدارة نحول صفوف جدول المنتجات إلى بطاقات على الشاشات الضيقة. */
+@media (max-width: 767.98px) {
+  .admin-table-wrap { overflow-x: visible; }
+  .admin-table-wrap table,
+  .admin-table-wrap tbody { display: block; width: 100%; }
+  .admin-table-wrap thead { display: none; }
+  .admin-table-wrap tbody { display: grid; gap: .75rem; padding: .75rem; }
+  .admin-table-wrap tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .35rem .75rem;
+    padding: .75rem;
+    border: 1px solid #eeeee9;
+    border-radius: .85rem;
+    background: #fff;
+  }
+  .admin-table-wrap tbody th,
+  .admin-table-wrap tbody td { display: block; min-width: 0; padding: .35rem 0; border: 0; }
+  .admin-table-wrap tbody th { grid-column: 1 / -1; }
+  .admin-table-wrap tbody td::before {
+    display: block;
+    margin-bottom: .3rem;
+    color: var(--muted);
+    font-size: .75rem;
+    font-weight: 700;
+  }
+  .admin-table-wrap tbody td:nth-of-type(1) { grid-column: 1 / -1; }
+  .admin-table-wrap tbody td:nth-of-type(1)::before { content: 'التصنيف'; }
+  .admin-table-wrap tbody td:nth-of-type(2)::before { content: 'السعر'; }
+  .admin-table-wrap tbody td:nth-of-type(3)::before { content: 'المخزون'; }
+  .admin-table-wrap tbody td:nth-of-type(4)::before { content: 'الحالة'; }
+  .admin-table-wrap tbody td:nth-of-type(5) { grid-column: 1 / -1; }
+  .admin-table-wrap tbody td:nth-of-type(5)::before { content: 'إجراءات'; }
+  .admin-table-wrap .admin-number { width: 100%; min-width: 0; }
+  .admin-table-wrap tbody td:last-child { display: flex; flex-wrap: wrap; gap: .5rem; }
+}
+/* احتواء أي تجاوز جانبي على الشاشات الصغيرة مع السماح بتمرير الجداول الداخلية. */
+@media (max-width: 767.98px) {
+  html,
+  body { max-width: 100%; overflow-x: clip; }
+  .section-heading { flex-wrap: wrap; align-items: flex-start !important; gap: .75rem; }
+}
